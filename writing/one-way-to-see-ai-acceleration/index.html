@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>One way to see AI acceleration &mdash; Nick Sorros</title>
+<meta name="description" content="One way to see AI acceleration &mdash; by Nick Sorros." />
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="../../" class="brand" style="text-decoration:none;">
+      <span class="brand-mark"></span>
+      <span class="brand-text">nsorros</span>
+      <span class="brand-domain">.com</span>
+    </a>
+    <nav class="nav">
+      <a href="../../#about">about</a>
+      <a href="../../#work">work</a>
+      <a href="../../#writing">writing</a>
+      <a href="../../#contact">contact</a>
+    </nav>
+    <div class="topbar-meta">
+      <span class="status-dot"></span>
+      <span>online</span>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">dark</button>
+    </div>
+  </div>
+</header>
+
+<main class="page article">
+  <a class="back-link" href="../../#writing">&larr; back to writing</a>
+
+  <article>
+    <header class="article-head">
+      <div class="article-meta">
+        <span class="m-date">2026.12</span>
+        <span class="sep">&middot;</span>
+        <span class="m-kind">short</span>
+      </div>
+      <h1 class="article-title">One way to see AI acceleration</h1>
+    </header>
+
+    <div class="prose">
+<p>There are a lot of ways to look at how AI is accelerating things, but one is through the time it takes AI to crack a benchmark after we introduce it. This used to take many years, then a couple of years, and we are now down to months. Two notable examples are ARC-AGI-3 and Riemann-Bench, both released this March and both cracked in about seven months. For comparison, ARC-AGI-1 took five years and ARC-AGI-2 took eleven months.</p>
+<p>Here is how this looks for 47 benchmarks released since 2019, counting a benchmark as cracked the first time a model scores 80% or more. Benchmarks released in 2020 and 2021 typically took two to two and a half years, the ones released between 2022 and 2024 took about a year and a half, and the ones released in 2025 took less than a year.</p>
+<p><img src="../../assets/images/d7f6fecf4c40c833.png" alt="Months from release to a first score of 80% or more, by release year" /></p>
+<p>We are getting quite good at targeting our efforts towards particular tasks that AI needs to be better at, by creating simulation environments and ways for AI to score its progress, from which AI learns. This directly applies to business, as you can imagine the progress we are seeing in code, math and physics will soon propagate to more professional work domains. One example of that happening is GDPval, a benchmark of real work tasks across 44 occupations, which went from the best model matching professionals on 48% of tasks to 83% in about five months.</p>
+<p>So the gap between AI being mediocre and AI being excellent at a task will be quite short, which is important to keep in mind both when judging current AI capabilities and when planning ahead.</p>
+    </div>
+
+    <footer class="article-foot">
+      <a class="back-link" href="../../#writing">&larr; back to writing</a>
+    </footer>
+  </article>
+</main>
+
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.getElementById("theme-toggle");
+    var saved = localStorage.getItem("theme");
+    var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    function paint() { root.setAttribute("data-theme", dark ? "dark" : "light"); if (btn) btn.textContent = dark ? "light" : "dark"; }
+    paint();
+    if (btn) btn.addEventListener("click", function () { dark = !dark; localStorage.setItem("theme", dark ? "dark" : "light"); paint(); });
+  })();
+</script>
+</body>
+</html>
