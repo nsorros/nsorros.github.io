@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Do you need a harness? &mdash; Nick Sorros</title>
+<meta name="description" content="Do you need a harness? &mdash; by Nick Sorros." />
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="../../" class="brand" style="text-decoration:none;">
+      <span class="brand-mark"></span>
+      <span class="brand-text">nsorros</span>
+      <span class="brand-domain">.com</span>
+    </a>
+    <nav class="nav">
+      <a href="../../#about">about</a>
+      <a href="../../#work">work</a>
+      <a href="../../#writing">writing</a>
+      <a href="../../#contact">contact</a>
+    </nav>
+    <div class="topbar-meta">
+      <span class="status-dot"></span>
+      <span>online</span>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">dark</button>
+    </div>
+  </div>
+</header>
+
+<main class="page article">
+  <a class="back-link" href="../../#writing">&larr; back to writing</a>
+
+  <article>
+    <header class="article-head">
+      <div class="article-meta">
+        <span class="m-date">2026.12</span>
+        <span class="sep">&middot;</span>
+        <span class="m-kind">short</span>
+      </div>
+      <h1 class="article-title">Do you need a harness?</h1>
+    </header>
+
+    <div class="prose">
+<p><img src="../../assets/images/0ffdb3b5ba3e66a7.png" alt="A loop with one tool and its past sessions beats heavier harnesses: FreeHand wins 11/11 settings, +5.1 points at 49% lower cost" /></p>
+<p>In May I wrote that <a href="https://nsorros.com/writing/harness-is-new-prompt-eng/" target="_blank" rel="noopener">harness engineering is the new prompt engineering</a>, and that the agent loop that grew fat with harness engineering would collapse back to thin. Two recent bitter lessons suggest that's already happening.</p>
+<p>Microsoft's <a href="https://microsoft.github.io/FreeHand/" target="_blank" rel="noopener">FreeHand</a> gives the model a shell, its own memory and a cost meter, and nothing else. It beat the first-party harnesses in all 11 settings it tested, across three frontier model families, scoring 5.1 points higher on average at 49% lower cost.</p>
+<p><a href="https://hatchery.build/blog/the-bitter-lesson-for-agent-memory" target="_blank" rel="noopener">Hatchery</a> ran the same experiment on agent memory. Plain search over raw past sessions scored higher than purpose-built memory systems, at 2.5 to 20 times lower cost.</p>
+<p>What stops mattering for performance:</p>
+<p>→ tool choice and design<br />
+→ memory design<br />
+→ context engineering and management<br />
+→ guidance on how to solve the problem</p>
+<p>Done well, these can still cut cost by steering the model to the right tool, memory and context. But they also push the model down paths it wouldn't take on its own, and as FreeHand shows, that often makes it worse.</p>
+<p>This is not to say that you cannot outperform this vanilla harness if you optimise your harness around an LLM, you definitely can, but the frontier is moving so far that having an out of date harness may hurt you more than it benefits you.</p>
+    </div>
+
+    <footer class="article-foot">
+      <a class="back-link" href="../../#writing">&larr; back to writing</a>
+    </footer>
+  </article>
+</main>
+
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.getElementById("theme-toggle");
+    var saved = localStorage.getItem("theme");
+    var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    function paint() { root.setAttribute("data-theme", dark ? "dark" : "light"); if (btn) btn.textContent = dark ? "light" : "dark"; }
+    paint();
+    if (btn) btn.addEventListener("click", function () { dark = !dark; localStorage.setItem("theme", dark ? "dark" : "light"); paint(); });
+  })();
+</script>
+</body>
+</html>
